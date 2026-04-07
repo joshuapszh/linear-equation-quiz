@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Equations Quiz — Secondary 1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f0; color: #1a1a1a; min-height: 100vh; padding: 1.5rem 1rem; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .hdr { margin-bottom: 1.5rem; }
+  .hdr h1 { font-size: 22px; font-weight: 500; }
+  .hdr p { font-size: 13px; color: #666; margin-top: 2px; }
+  .dots { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #e0e0d8; border: 1px solid #ccc; cursor: pointer; transition: background 0.2s; }
+  .dot.active { border-color: #1D9E75; }
+  .dot.correct { background: #1D9E75; border-color: #0F6E56; }
+  .dot.wrong { background: #E24B4A; border-color: #A32D2D; }
+  .card { background: #fff; border: 1px solid #e0e0d8; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .sec-label { font-size: 12px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; }
+  .q-num { font-size: 12px; color: #999; margin-bottom: 4px; }
+  .q-text { font-size: 18px; font-weight: 500; margin-bottom: 1rem; line-height: 1.5; }
+  .hint { font-size: 13px; color: #555; padding: 8px 12px; background: #f0faf5; border-left: 3px solid #1D9E75; border-radius: 0 6px 6px 0; margin-bottom: 1rem; }
+  input[type=text] { width: 100%; padding: 10px 14px; font-size: 15px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 10px; outline: none; }
+  input[type=text]:focus { border-color: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { padding: 9px 18px; border-radius: 8px; border: 1px solid #ccc; background: transparent; font-size: 14px; cursor: pointer; color: #1a1a1a; }
+  button:hover { background: #f4f4f0; }
+  .btn-reveal { border-color: #0F6E56; color: #0F6E56; }
+  .btn-reveal:hover { background: #f0faf5; }
+  .btn-next { background: #1D9E75; color: #fff; border-color: #0F6E56; }
+  .btn-next:hover { background: #0F6E56; }
+  .solution { margin-top: 1.25rem; padding: 1rem; background: #f9f9f7; border-radius: 8px; border: 1px solid #e0e0d8; display: none; }
+  .solution.show { display: block; }
+  .sol-title { font-size: 11px; font-weight: 500; color: #0F6E56; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .sol-step { font-size: 14px; padding: 4px 0; border-bottom: 1px solid #eee; color: #333; }
+  .sol-step:last-of-type { border-bottom: none; }
+  .sol-answer { font-size: 17px; font-weight: 500; color: #0F6E56; margin-top: 10px; }
+  .feedback { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  .score-card { text-align: center; padding: 2.5rem 1rem; }
+  .score-big { font-size: 56px; font-weight: 500; color: #1D9E75; }
+  .score-pct { font-size: 15px; color: #888; margin-top: 4px; }
+  .score-msg { font-size: 16px; margin-top: 1.25rem; color: #333; }
+  .progress { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 1.25rem; }
+  .progress-fill { height: 4px; background: #1D9E75; border-radius: 99px; transition: width 0.3s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>Linear Equations — Quiz</h1>
+    <p>Secondary 1 &nbsp;·&nbsp; Chapter 5 &nbsp;·&nbsp; 13 questions</p>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="progress"><div class="progress-fill" id="prog"></div></div>
+  <div id="qa"></div>
+</div>
+
+<script>
+const qs = [
+  { sec:"A — Fraction Equations", lbl:"Q5(a)", q:"Solve: x/2 + 3 = 3x/5", hint:"Find LCM of 2 and 5 = 10. Multiply every term by 10 to clear fractions.", steps:["Multiply every term by 10:","10·(x/2) + 10·3 = 10·(3x/5)","5x + 30 = 6x","30 = 6x − 5x"], ans:"x = 30" },
+  { sec:"A — Fraction Equations", lbl:"Q5(b)", q:"Solve: x + x/3 = 12", hint:"LCM of 1 and 3 = 3. Multiply every term by 3.", steps:["3x + x = 36","4x = 36"], ans:"x = 9" },
+  { sec:"A — Fraction Equations", lbl:"Q5(c)", q:"Solve: x − 1 = x/4 + 5", hint:"LCM of 1 and 4 = 4. Multiply every term by 4.", steps:["4x − 4 = x + 20","3x = 24"], ans:"x = 8" },
+  { sec:"A — Fraction Equations", lbl:"Q5(d)", q:"Solve: 3x/5 − x/3 = 1⅓", hint:"Convert 1⅓ to 4/3. LCM of 5 and 3 = 15.", steps:["Convert: 1⅓ = 4/3","Multiply all terms by 15:","9x − 5x = 20","4x = 20"], ans:"x = 5" },
+  { sec:"A — Fraction Equations", lbl:"Q5(e)", q:"Solve: x + 5 = (3−x)/5 − 1", hint:"LCM = 5. Multiply every term by 5.", steps:["5(x+5) = (3−x) − 5","5x + 25 = 3 − x − 5","5x + x = −2 − 25","6x = −24"], ans:"x = −4" },
+  { sec:"A — Fraction Equations", lbl:"Q5(f)", q:"Solve: 5 + (3x−2)/4 = x", hint:"LCM = 4. Multiply every term by 4.", steps:["20 + (3x−2) = 4x","20 + 3x − 2 = 4x","18 = 4x − 3x"], ans:"x = 18" },
+  { sec:"A — Fraction Equations", lbl:"Q5(g)", q:"Solve: (3x+5)/6 − x/3 = 0", hint:"LCM of 6 and 3 = 6. Multiply every term by 6.", steps:["(3x+5) − 2x = 0","3x + 5 − 2x = 0","x + 5 = 0"], ans:"x = −5" },
+  { sec:"A — Fraction Equations", lbl:"Q5(h)", q:"Solve: (2x−1)/4 + (x+3)/8 = 0", hint:"LCM of 4 and 8 = 8. Multiply every term by 8.", steps:["2(2x−1) + (x+3) = 0","4x − 2 + x + 3 = 0","5x + 1 = 0"], ans:"x = −1/5" },
+  { sec:"B — Formula Substitution", lbl:"Q8(a)", q:"If E = W/(W+X), find E when W = 20 and X = 16.", hint:"Substitute W = 20 and X = 16 directly into the formula.", steps:["E = 20 / (20 + 16)","E = 20 / 36"], ans:"E = 5/9" },
+  { sec:"B — Formula Substitution", lbl:"Q8(b)", q:"If E = W/(W+X), find X when E = 5/8 and W = 25.", hint:"Substitute E = 5/8 and W = 25. Cross-multiply to solve for X.", steps:["5/8 = 25 / (25 + X)","5(25 + X) = 8 × 25","125 + 5X = 200","5X = 75"], ans:"X = 15" },
+  { sec:"B — Formula Substitution", lbl:"Q10", q:"Given p = 2(q − 3r + 4), find r when p = 18 and q = 6.", hint:"Substitute p = 18 and q = 6. Expand and solve for r.", steps:["18 = 2(6 − 3r + 4)","18 = 2(10 − 3r)","18 = 20 − 6r","6r = 2"], ans:"r = 1/3" },
+  { sec:"C — Word Problems", lbl:"Q31(a)", q:"Find three consecutive integers whose sum is 84.", hint:"Let the integers be x, x+1 and x+2. Set up and solve the equation.", steps:["x + (x+1) + (x+2) = 84","3x + 3 = 84","3x = 81","x = 27"], ans:"27, 28, 29" },
+  { sec:"C — Word Problems", lbl:"Q31(b)", q:"Find three consecutive even integers whose sum is 66.", hint:"Consecutive even integers differ by 2. Let them be x, x+2 and x+4.", steps:["x + (x+2) + (x+4) = 66","3x + 6 = 66","3x = 60","x = 20"], ans:"20, 22, 24" }
+];
+
+let cur = 0, scores = Array(qs.length).fill(null);
+
+function renderDots() {
+  document.getElementById('dots').innerHTML = qs.map((_,i) =>
+    `<div class="dot${i===cur?' active':''}${scores[i]==='c'?' correct':scores[i]==='w'?' wrong':''}"
+      onclick="jump(${i})" title="${qs[i].lbl}"></div>`).join('');
+  document.getElementById('prog').style.width = (((cur+1)/qs.length)*100).toFixed(0)+'%';
+}
+
+function jump(i) { cur = i; render(); }
+
+function render() {
+  const q = qs[cur];
+  document.getElementById('qa').innerHTML = `
+    <div class="card">
+      <div class="sec-label">${q.sec}</div>
+      <div class="q-num">${q.lbl} &nbsp;·&nbsp; Question ${cur+1} of ${qs.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="hint">${q.hint}</div>
+      <input type="text" id="ai" placeholder="Type your answer here..." />
+      <div class="btns">
+        <button class="btn-reveal" onclick="reveal()">Show solution</button>
+        <button onclick="check()">Submit answer</button>
+        ${cur < qs.length-1
+          ? `<button class="btn-next" onclick="next()">Next &rarr;</button>`
+          : `<button class="btn-next" onclick="showScore()">See results</button>`}
+      </div>
+      <div class="solution" id="sol">
+        <div class="sol-title">Worked solution</div>
+        ${q.steps.map(s=>`<div class="sol-step">${s}</div>`).join('')}
+        <div class="sol-answer">${q.ans}</div>
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>`;
+  renderDots();
+  document.getElementById('ai').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+}
+
+function reveal() { document.getElementById('sol').classList.add('show'); }
+
+function check() {
+  const v = document.getElementById('ai').value.trim();
+  const fb = document.getElementById('fb');
+  if (!v) { fb.textContent = 'Please type an answer first.'; fb.style.color = '#888'; return; }
+  reveal();
+  const nums = qs[cur].ans.toLowerCase().replace(/\s/g,'').match(/-?\d+(?:\/\d+)?/g) || [];
+  const ok = nums.length > 0 && nums.every(n => v.toLowerCase().replace(/\s/g,'').includes(n));
+  if (ok) { scores[cur]='c'; fb.textContent='Correct!'; fb.style.color='#0F6E56'; }
+  else { scores[cur]='w'; fb.textContent='Not quite — check the worked solution above.'; fb.style.color='#A32D2D'; }
+  renderDots();
+}
+
+function next() { if (cur < qs.length-1) { cur++; render(); } }
+
+function showScore() {
+  const c = scores.filter(s=>s==='c').length;
+  const pct = Math.round(c/qs.length*100);
+  const msg = pct >= 80 ? 'Excellent! Strong understanding of linear equations.' :
+              pct >= 50 ? 'Good effort. Review the worked solutions you missed.' :
+              'Keep practising — work through each solution step carefully.';
+  document.getElementById('qa').innerHTML = `
+    <div class="card score-card">
+      <div class="score-big">${c}/${qs.length}</div>
+      <div class="score-pct">${pct}% correct</div>
+      <div class="score-msg">${msg}</div>
+      <div style="margin-top:1.5rem">
+        <button class="btn-next" onclick="restart()">Try again</button>
+      </div>
+    </div>`;
+}
+
+function restart() { cur=0; scores=Array(qs.length).fill(null); render(); }
+
+render();
+</script>
+</body>
+</html>
